@@ -10,6 +10,24 @@
   var PHONE = { display: '+91 91212 90393', href: 'tel:+919121290393' };
   var EMAIL = 'comeachieve@gmail.com';
 
+  document.documentElement.classList.add('js');
+
+  /* ---------- Journey line: draws once when the section comes into view ---------- */
+  var journey = document.querySelector('[data-journey]');
+  if (journey) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      journey.classList.add('is-in');
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { journey.classList.add('is-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.35 });
+      io.observe(journey);
+    }
+  }
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll('.site-footer .footer-bottom p:first-child').forEach(function (p) {
     p.textContent = p.textContent.replace(/\d{4}/, String(new Date().getFullYear()));

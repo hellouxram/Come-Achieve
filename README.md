@@ -68,7 +68,7 @@ To add a program's duration, fees or mode, edit the summary box on its page in `
 ## Content still needed from the business
 
 - Program duration, fees and training mode (shown as "On request" / "Ask the career team" until confirmed)
-- Licensed or consented learner photos (the home hero currently shows a "From learning to earning" card instead)
+- Licensed or consented learner photos (the home hero currently shows a "How every program runs" card instead)
 - Real, consented testimonials (no testimonial section until there are some)
 - Social profile URLs, street address, office hours, WhatsApp number
 - A privacy policy page
