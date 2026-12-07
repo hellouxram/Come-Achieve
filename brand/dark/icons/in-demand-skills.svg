@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 94" role="img" aria-label="In Demand Skills"><title>In Demand Skills</title><defs>
+<linearGradient id="navy" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#5EEAD4"/><stop offset=".48" stop-color="#5EEAD4"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#5EEAD4"/><stop offset=".55" stop-color="#5EEAD4"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#D67A00"/><stop offset=".58" stop-color="#FF9D00"/><stop offset="1" stop-color="#FFB20B"/></linearGradient>
+<linearGradient id="tile" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5EEAD4"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"><path d="M50 8L88 29L50 50L12 29Z" stroke="#F59E0B"/><path d="M12 47L50 68L88 47 M12 63L50 84L88 63" stroke="#5EEAD4"/></g></svg>

@@ -10,7 +10,37 @@
   var PHONE = { display: '+91 91212 90393', href: 'tel:+919121290393' };
   var EMAIL = 'comeachieve@gmail.com';
 
-  document.documentElement.classList.add('js');
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  /* ---------- Theme: saved choice wins; otherwise follow the system ---------- */
+  var THEME_KEY = 'ca-theme';
+  var themeToggle = document.querySelector('[data-theme-toggle]');
+  var systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var storedTheme = function () {
+    try { var t = localStorage.getItem(THEME_KEY); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; }
+  };
+  var applyTheme = function (theme) {
+    root.setAttribute('data-theme', theme);
+    if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    // Browser UI colour follows the site theme, not only the OS.
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      m.setAttribute('content', theme === 'dark' ? '#0B1E3B' : '#F6F7F9');
+    });
+  };
+  applyTheme(storedTheme() || (systemDark && systemDark.matches ? 'dark' : 'light'));
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyTheme(next);
+    });
+  }
+  if (systemDark) {
+    var onSystemChange = function (e) { if (!storedTheme()) applyTheme(e.matches ? 'dark' : 'light'); };
+    if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange);
+    else if (systemDark.addListener) systemDark.addListener(onSystemChange);
+  }
 
   /* ---------- Journey line: draws once when the section comes into view ---------- */
   var journey = document.querySelector('[data-journey]');

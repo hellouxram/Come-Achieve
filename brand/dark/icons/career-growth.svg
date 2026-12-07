@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 94" role="img" aria-label="Career Growth"><title>Career Growth</title><defs>
+<linearGradient id="navy" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#5EEAD4"/><stop offset=".48" stop-color="#5EEAD4"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#5EEAD4"/><stop offset=".55" stop-color="#5EEAD4"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#D67A00"/><stop offset=".58" stop-color="#FF9D00"/><stop offset="1" stop-color="#FFB20B"/></linearGradient>
+<linearGradient id="tile" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5EEAD4"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><g fill="url(#teal)"><rect x="11" y="59" width="16" height="17" rx="1.5"/><rect x="35" y="46" width="16" height="30" rx="1.5"/><rect x="59" y="30" width="16" height="46" rx="1.5"/></g><path d="M6 47Q43 34 68 12L59 9L80 3L77 24L72 17Q42 42 6 49Z" fill="#F59E0B"/></svg>

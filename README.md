@@ -17,11 +17,12 @@ faq/index.html
 contact/index.html             Enquiry form
 404.html
 
-assets/css/styles.css          All styles (brand tokens at the top of the site styles)
-assets/js/main.js              Mobile menu, FAQ accordions, filters, enquiry form
+assets/css/styles.css          All styles: fonts, the supplied theme tokens (unchanged), then site styles
+assets/js/main.js              Theme toggle, mobile menu, FAQ accordions, filters, enquiry form
 assets/fonts/                  Montserrat and Inter, self-hosted (SIL Open Font License)
-brand/                         Approved logos, icons and brand sweep. Use as-is; don't edit.
-favicon.ico, favicon.svg, og-image.png, site.webmanifest, robots.txt, sitemap.xml
+brand/light/, brand/dark/      Approved light and dark brand kit: logos, CA symbol, pillar icons,
+                               app icons, favicons. Copied unchanged from the kit; don't edit.
+favicon.ico (light kit copy), og-image.png, site.webmanifest, robots.txt, sitemap.xml
 ```
 
 Each page folder holds an `index.html`, so URLs stay clean: `/courses/data-and-ai`.
@@ -46,6 +47,15 @@ Live at **https://hellouxram.github.io/Come-Achieve/** once Pages is on:
 `.nojekyll` tells Pages to serve the files exactly as they are. `404.html` is used for unknown URLs; its `<base href="/Come-Achieve/">` keeps its links working at any depth.
 
 **If you rename the repo or add a custom domain**, update the absolute URLs (canonical, `og:url`, `og:image`, the JSON-LD block, `sitemap.xml`, `robots.txt`) with a find-and-replace on `https://hellouxram.github.io/Come-Achieve`, and change the `<base href>` in `404.html` (to `/` for a custom domain).
+
+## Light and dark themes
+
+- On a first visit the site follows the device's light/dark setting. The moon/sun button in the header switches theme and the choice is saved in the browser (`localStorage`, key `ca-theme`). With no saved choice, the site follows the device if it changes.
+- A small script in each page's `<head>` applies the theme before anything is drawn, so there's no flash of the wrong theme.
+- Colours come from the supplied tokens (`--brand-navy`, `--brand-teal`, `--brand-gold`, `--surface`, `--text`, `--text-muted`) at the top of `styles.css`. Components use semantic variables built from them (`--c-heading`, `--c-surface`, `--c-band`…), each with a dark value under `[data-theme="dark"]`. Teal text on light backgrounds uses `#006D63` because the token teal is too light for small text on white.
+- Logos and icons: every themed image is in the page twice (light and dark file). CSS shows the one for the active theme; the other is lazy-loaded and so never downloaded. No CSS filters or recolouring.
+- The header uses `logo-header-640.webp`; below 360px wide it switches to `logo-symbol.webp`. The footer, the hero card and other navy bands are dark in both themes, so they always use the dark-ground logo files.
+- Favicons and the browser bar colour follow the device theme (`media="(prefers-color-scheme: …)"`); the toggle also updates the browser bar colour.
 
 ## Enquiry form
 
