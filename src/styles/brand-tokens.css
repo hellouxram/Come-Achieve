@@ -1,0 +1,7 @@
+/* Approved board colors (not sampled gradient endpoints). */
+:root {
+ --brand-navy:#0B1E3B; --brand-teal:#009688; --brand-gold:#F59E0B; --brand-off-white:#F6F7F9;
+ --brand-white:#FFFFFF; --brand-ink:#0B1E3B; --brand-muted:#475569; --brand-teal-text:#006D63;
+ --font-heading:Montserrat,Arial,sans-serif; --font-body:Inter,Arial,sans-serif;
+ --page-width:1280px; --radius-card:16px; --radius-button:10px;
+}

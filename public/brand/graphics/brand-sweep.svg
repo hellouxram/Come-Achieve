@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Come Achieve brand sweep"><title>Come Achieve brand sweep</title><defs>
+<linearGradient id="navy" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#062337"/><stop offset=".48" stop-color="#06354A"/><stop offset="1" stop-color="#0A2437"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#009DB0"/><stop offset=".55" stop-color="#007D8C"/><stop offset="1" stop-color="#00545C"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#D67A00"/><stop offset=".58" stop-color="#FF9D00"/><stop offset="1" stop-color="#FFB20B"/></linearGradient>
+<linearGradient id="tile" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#062234"/><stop offset="1" stop-color="#004B5B"/></linearGradient></defs><path d="M0 280 C280 275 530 70 960 160 C1090 188 1160 130 1200 35 V320 H0Z" fill="url(#teal)"/><path d="M0 320 C440 305 795 255 1200 180 V320Z" fill="url(#navy)"/><path d="M0 320 C440 305 795 255 1200 180" stroke="#F59E0B" stroke-width="5" fill="none"/></svg>
