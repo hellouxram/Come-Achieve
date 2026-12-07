@@ -58,6 +58,14 @@ Live at **https://hellouxram.github.io/Come-Achieve/** once Pages is on:
 - Pillar icons sit on a light neutral tile in dark mode, because the dark-kit laptop and briefcase outlines are too low-contrast on charcoal.
 - Favicon: the light icon is the default; the dark icon is offered to devices in dark mode.
 
+## Home hero
+
+- Artwork in `brand/hero/`: `hero-background.webp` (light), `hero-background-dark.webp` (charcoal, supplied separately), mobile versions of both, and `hero-student.webp` / `hero-student-mobile.webp`. The background is a CSS image so only the active theme's file downloads; the portrait uses `srcset`.
+- Layers: background (0), portrait (1), text and buttons (3). Text, logo and buttons are real HTML, never baked into images. The artwork is decorative (`aria-hidden`, empty alt). The learner is illustrative, not a testimonial.
+- One visible wave: the portrait's lower edge is clipped along the backgrounds' own gold curve (traced from the artwork; both backgrounds share it within 2px), so the student stands behind the wave. `hero-ribbon.webp` from the kit is not used: its curve is much steeper and would cover the student's backpack and shoulder, and adding it would show a second gold ribbon.
+- "Get Hired." uses `#B8690A` on the light hero (3.66:1, passes for large text) and brand gold `#F59E0B` in dark mode (8.6:1).
+- The artwork box keeps the background's 1672 × 941 proportions, anchored bottom-right; on wide screens its left edge fades into a matching colour behind it. Below 900px wide the copy stacks above the artwork.
+
 ## Enquiry form
 
 GitHub Pages only serves files; it can't receive form submissions. So on Pages the form validates the visitor's input, then tells them online enquiries aren't connected yet and gives the phone number and email. It never shows a fake "sent" message.
