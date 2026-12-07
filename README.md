@@ -66,6 +66,14 @@ Live at **https://hellouxram.github.io/Come-Achieve/** once Pages is on:
 - "Get Hired." uses `#B8690A` on the light hero (3.66:1, passes for large text) and brand gold `#F59E0B` in dark mode (8.6:1).
 - The artwork box keeps the background's 1672 × 941 proportions, anchored bottom-right; on wide screens its left edge fades into a matching colour behind it. Below 900px wide the copy stacks above the artwork.
 
+## Performance
+
+- The home page's largest element (LCP) is the hero background. Because it's a theme-specific CSS image, a small script in the home page `<head>` preloads the exact file for the active theme and screen size at high priority.
+- `assets/css/styles.css` and `assets/js/main.js` are minified (GitHub Pages gzips them on delivery: CSS ~8 KB, JS ~4.5 KB). Readable sources live in the project the site is generated from.
+- Only the Montserrat 800 heading font is preloaded; Inter swaps in without blocking text.
+- The portrait offers 400 / 637 / 1086 px versions with `sizes` matching its real rendered width. `hero-student-400.webp` was made from the kit's original PNG.
+- Lighthouse, mobile (7 Dec 2026, local server with gzip like GitHub Pages): performance 97, LCP 2.34 s simulated / ~1.7 s with applied throttling, CLS 0. Desktop: 100, LCP 0.56 s.
+
 ## Enquiry form
 
 GitHub Pages only serves files; it can't receive form submissions. So on Pages the form validates the visitor's input, then tells them online enquiries aren't connected yet and gives the phone number and email. It never shows a fake "sent" message.
