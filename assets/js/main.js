@@ -25,7 +25,7 @@
     if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
     // Browser UI colour follows the site theme, not only the OS.
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
-      m.setAttribute('content', theme === 'dark' ? '#0B1E3B' : '#F6F7F9');
+      m.setAttribute('content', theme === 'dark' ? '#121416' : '#F6F7F9');
     });
   };
   applyTheme(storedTheme() || (systemDark && systemDark.matches ? 'dark' : 'light'));

@@ -50,12 +50,13 @@ Live at **https://hellouxram.github.io/Come-Achieve/** once Pages is on:
 
 ## Light and dark themes
 
-- On a first visit the site follows the device's light/dark setting. The moon/sun button in the header switches theme and the choice is saved in the browser (`localStorage`, key `ca-theme`). With no saved choice, the site follows the device if it changes.
-- A small script in each page's `<head>` applies the theme before anything is drawn, so there's no flash of the wrong theme.
-- Colours come from the supplied tokens (`--brand-navy`, `--brand-teal`, `--brand-gold`, `--surface`, `--text`, `--text-muted`) at the top of `styles.css`. Components use semantic variables built from them (`--c-heading`, `--c-surface`, `--c-band`…), each with a dark value under `[data-theme="dark"]`. Teal text on light backgrounds uses `#006D63` because the token teal is too light for small text on white.
-- Logos and icons: every themed image is in the page twice (light and dark file). CSS shows the one for the active theme; the other is lazy-loaded and so never downloaded. No CSS filters or recolouring.
-- The header uses `logo-header-640.webp`; below 360px wide it switches to `logo-symbol.webp`. The footer, the hero card and other navy bands are dark in both themes, so they always use the dark-ground logo files.
-- Favicons and the browser bar colour follow the device theme (`media="(prefers-color-scheme: …)"`); the toggle also updates the browser bar colour.
+- Light: off-white page, white cards, navy text, navy brand bands. Dark: neutral charcoal (`#121416` page, `#1C1F22` cards, `#25292D` raised panels), never navy or pure black.
+- On a first visit the site follows the device's light/dark setting. The moon/sun button in the header switches theme and the choice is saved (`localStorage`, key `ca-theme`). With no saved choice, the site follows the device if it changes. A script in each page's `<head>` applies the theme before anything is drawn, and sets `color-scheme` and the browser bar colour.
+- Colours come only from the supplied `theme-tokens.css` (unchanged, at the top of `styles.css`) through semantic variables (`--c-heading`, `--c-surface`, `--c-band`, `--c-line-strong`…). Brand navy, teal and gold are identical in both themes; `--link` and `--focus` are accessibility colours and never recolour the logo. Gold buttons use charcoal text (`--on-accent`) in both themes.
+- Interactive controls use `--control-border`; hover uses `--surface-hover`; focus is a two-ring outline in `--focus`; pressed, disabled, error and success states are distinct.
+- Logos: light and dark kit files are used unchanged; the header shows the one for the active theme (the other is never downloaded). Below 360px wide it switches to the CA symbol. Footer and other dark panels use the dark-ground files. No CSS filters.
+- Pillar icons sit on a light neutral tile in dark mode, because the dark-kit laptop and briefcase outlines are too low-contrast on charcoal.
+- Favicon: the light icon is the default; the dark icon is offered to devices in dark mode.
 
 ## Enquiry form
 
