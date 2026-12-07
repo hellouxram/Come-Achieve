@@ -145,8 +145,9 @@
   var interest = new URLSearchParams(window.location.search).get('interest');
   if (interest) {
     var slugMap = {};
-    document.querySelectorAll('.site-footer a[href^="/courses/"]').forEach(function (a) {
-      slugMap[a.getAttribute('href').split('/').pop()] = a.textContent.trim();
+    document.querySelectorAll('.site-footer a[href*="courses/"]').forEach(function (a) {
+      var parts = a.getAttribute('href').split(/[?#]/)[0].split('/').filter(Boolean);
+      if (parts[parts.length - 2] === 'courses') slugMap[parts[parts.length - 1]] = a.textContent.trim();
     });
     var domainTitles = {
       'software-development': 'Software Development', 'data-and-ai': 'Data & AI', 'cloud-computing': 'Cloud Computing',
@@ -297,6 +298,8 @@
     var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
 
     setBusy(true);
+    // Needs a backend. GitHub Pages only serves files, so on Pages this request
+    // fails and the visitor is told to call or email instead (see README).
     fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
